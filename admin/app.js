@@ -1,7 +1,6 @@
 ﻿const STORAGE_KEY = 'gucang_admin_state_v1';
-const AUTH_KEY = 'gucang_admin_auth_v1';
-const ADMIN_ACCOUNT = 'admin';
-const ADMIN_PASSWORD = 'guzang123456';
+const AUTH_KEY = 'gucang_admin_auth_v2';
+const ADMIN_CREDENTIAL_HASH = '132d06d1a47ffff6c13f0df6a711c39cc70a7077cd1a3778cbe7379a3509e25a';
 
 const orderStatuses = ['待支付', '已支付待接单', '已接单备货中', '待取货/配送中', '已完成', '已取消', '异常订单'];
 const layoutNames = { grid: '双列卡片', list: '紧凑列表', feature: '重点推荐' };
@@ -169,7 +168,7 @@ function saveState() {
 }
 
 function isAuthenticated() {
-  return localStorage.getItem(AUTH_KEY) === 'ok';
+  return sessionStorage.getItem(AUTH_KEY) === 'ok';
 }
 
 function setAuthVisible(authed) {
@@ -180,12 +179,19 @@ function setAuthVisible(authed) {
   }
 }
 
-function handleLogin(event) {
+async function createCredentialHash(account, password) {
+  const input = new TextEncoder().encode(`${account}:${password}`);
+  const buffer = await crypto.subtle.digest('SHA-256', input);
+  return Array.from(new Uint8Array(buffer)).map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+async function handleLogin(event) {
   event.preventDefault();
   const account = $('#loginAccount').value.trim();
   const password = $('#loginPassword').value;
-  if (account === ADMIN_ACCOUNT && password === ADMIN_PASSWORD) {
-    localStorage.setItem(AUTH_KEY, 'ok');
+  const credentialHash = await createCredentialHash(account, password);
+  if (credentialHash === ADMIN_CREDENTIAL_HASH) {
+    sessionStorage.setItem(AUTH_KEY, 'ok');
     $('#loginError').textContent = '';
     setAuthVisible(true);
     showToast('登录成功');
@@ -197,7 +203,7 @@ function handleLogin(event) {
 }
 
 function logout() {
-  localStorage.removeItem(AUTH_KEY);
+  sessionStorage.removeItem(AUTH_KEY);
   setAuthVisible(false);
 }
 
