@@ -1,0 +1,58 @@
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.order-card {
+  padding: 22rpx;
+}
+
+.order-head,
+.order-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.order-id {
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #23232f;
+}
+
+.status {
+  color: #ff5c8a;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.time {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+}
+
+.products {
+  margin: 18rpx 0;
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.mini-img {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+}
+
+.empty {
+  padding: 70rpx 28rpx;
+  text-align: center;
+  background: linear-gradient(180deg, #ffffff, #fff8fc 58%, #f2fdff);
+}
+
+.empty-title {
+  margin-bottom: 12rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+}

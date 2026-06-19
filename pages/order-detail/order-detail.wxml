@@ -1,0 +1,78 @@
+﻿<view wx:if="{{order}}" class="page detail-page">
+  <view class="status-card card">
+    <view class="status">{{order.status}}</view>
+    <view class="muted">订单号：{{order.id}}</view>
+    <view class="muted">{{order.createdAt}}</view>
+  </view>
+
+  <view class="section-title">履约信息</view>
+  <view class="info-card card">
+    <view class="row">
+      <text>方式</text>
+      <view>{{order.fulfillType}}</view>
+    </view>
+    <view class="row">
+      <text>联系人</text>
+      <view>{{order.contactName}} {{order.contactPhone}}</view>
+    </view>
+    <view class="row" wx:if="{{isDelivery}}">
+      <text>地址</text>
+      <view>{{order.address}}</view>
+    </view>
+    <view class="row" wx:else>
+      <text>自取</text>
+      <view>{{order.pickupTime}}</view>
+    </view>
+    <view class="row">
+      <text>门店</text>
+      <view>{{order.store.name}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{isDelivery}}" class="section-title">物流信息</view>
+  <view wx:if="{{isDelivery}}" class="info-card card">
+    <view class="row">
+      <text>配送</text>
+      <view>{{order.deliveryType}}</view>
+    </view>
+    <view class="row">
+      <text>运费</text>
+      <view>¥{{order.shippingFee}}</view>
+    </view>
+    <view class="row">
+      <text>规则</text>
+      <view>{{order.shippingRule}}</view>
+    </view>
+    <view class="row">
+      <text>运单号</text>
+      <view class="waybill">{{order.waybillNumber}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">商品</view>
+  <view class="info-card card">
+    <view class="product-line" wx:for="{{order.items}}" wx:key="productId">
+      <view class="mini-img placeholder-img" style="background: {{item.color}};">{{item.shortName}}</view>
+      <view class="product-info">
+        <view>{{item.name}}</view>
+        <view class="muted">{{item.spec}} x{{item.quantity}}</view>
+      </view>
+      <view class="price">¥{{item.subtotal}}</view>
+    </view>
+    <view class="divider"></view>
+    <view class="amount-line">
+      <text>商品金额</text>
+      <view>¥{{order.goodsAmount || order.totalAmount}}</view>
+    </view>
+    <view wx:if="{{isDelivery}}" class="amount-line">
+      <text>运费</text>
+      <view>¥{{order.shippingFee}}</view>
+    </view>
+    <view class="total">实付 <text class="price">¥{{order.totalAmount}}</text></view>
+  </view>
+
+  <view class="actions">
+    <button class="ghost-btn" bindtap="callStore">联系门店</button>
+    <button wx:if="{{canCancel}}" class="ghost-btn danger" bindtap="cancelOrder">取消订单</button>
+  </view>
+</view>

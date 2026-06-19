@@ -1,0 +1,107 @@
+﻿<view class="page resale-page">
+  <view class="resale-hero card">
+    <view>
+      <view class="hero-title">退坑回血</view>
+      <view class="hero-sub">提交自己的闲置谷子，也可以查看别人上架的寄售品。</view>
+    </view>
+    <view class="hero-mark">回</view>
+  </view>
+
+  <view class="action-grid">
+    <view class="action-card card {{activeMode === 'sell' ? 'active' : ''}}" data-mode="sell" bindtap="switchMode">
+      <view class="action-icon">卖</view>
+      <view>
+        <view class="action-title">我要回血</view>
+        <view class="action-desc">提交店内寄售、自由出物或代售回收</view>
+      </view>
+    </view>
+    <view class="action-card card {{activeMode === 'list' ? 'active' : ''}}" data-mode="list" bindtap="switchMode">
+      <view class="action-icon list-icon">售</view>
+      <view>
+        <view class="action-title">查看寄售</view>
+        <view class="action-desc">浏览别人已经上架的寄售品</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{activeMode === 'sell'}}" class="form-card card">
+    <view class="section-head">回血信息</view>
+
+    <view class="field">
+      <text>寄售类型</text>
+      <view class="tag-list">
+        <view class="tag {{form.category === item ? 'active' : ''}}" wx:for="{{categoryOptions}}" wx:key="*this" data-value="{{item}}" bindtap="chooseCategory">{{item}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{showStoreTip}}" class="store-tip">店内寄售提交完成后，需要到店提交实物；店员确认实物和价格后，才会通过审核并上架。</view>
+
+    <view class="field">
+      <text>物品名称</text>
+      <input value="{{form.name}}" data-field="name" bindinput="onInput" placeholder="例如：旧款吧唧套组" />
+    </view>
+
+    <view wx:if="{{needImage}}" class="field">
+      <text>物品图片</text>
+      <view wx:if="{{form.imagePath}}" class="image-preview">
+        <image src="{{form.imagePath}}" mode="aspectFill"></image>
+        <button class="ghost-btn image-btn" bindtap="removeImage">重新上传</button>
+      </view>
+      <button wx:else class="upload-box" bindtap="chooseImage">
+        <view class="upload-plus">+</view>
+        <view>上传图片</view>
+      </button>
+    </view>
+
+    <view class="field">
+      <text>期望回血价</text>
+      <input type="digit" value="{{form.price}}" data-field="price" bindinput="onInput" placeholder="请输入期望价格" />
+    </view>
+
+    <view class="field">
+      <text>联系方式</text>
+      <input value="{{form.contact}}" data-field="contact" bindinput="onInput" placeholder="微信号或手机号" />
+    </view>
+
+    <view class="field field-area">
+      <text>补充说明</text>
+      <textarea value="{{form.note}}" data-field="note" bindinput="onInput" placeholder="可填写成色、数量、是否整套出等"></textarea>
+    </view>
+
+    <button class="primary-btn submit-btn" bindtap="submitRecovery">提交回血</button>
+  </view>
+
+  <view wx:if="{{activeMode === 'list'}}" class="list-wrap">
+    <view class="list-head">
+      <view class="section-head">寄售广场</view>
+      <button class="ghost-btn refresh-btn" bindtap="refreshList">刷新</button>
+    </view>
+
+    <view wx:if="{{items.length}}" class="resale-list">
+      <view class="resale-item card" wx:for="{{items}}" wx:key="id">
+        <view class="item-row">
+          <image wx:if="{{item.imagePath}}" class="item-image" src="{{item.imagePath}}" mode="aspectFill"></image>
+          <view class="item-body">
+            <view class="item-head">
+              <view>
+                <view class="item-name">{{item.name}}</view>
+                <view class="item-meta">{{item.category}} · {{item.createdAt}}</view>
+              </view>
+              <view class="status-pill">{{item.status}}</view>
+            </view>
+            <view class="item-note">{{item.note}}</view>
+            <view class="item-foot">
+              <text class="price">¥{{item.price}}</text>
+              <text class="muted">联系：{{item.contact}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-card card">
+      <view class="empty-title">暂无上架寄售</view>
+      <view class="muted">有其他客人上架寄售后，会在这里展示。</view>
+    </view>
+  </view>
+</view>

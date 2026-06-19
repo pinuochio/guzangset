@@ -1,0 +1,40 @@
+<view class="tarot-page">
+  <view class="tarot-head">
+    <view class="tarot-title">塔罗指引</view>
+    <view class="tarot-sub">洗牌完成后，选择三张牌，再输入想问的问题。</view>
+  </view>
+
+  <view wx:if="{{isShuffling}}" class="shuffle-zone">
+    <view class="shuffle-card card-a"></view>
+    <view class="shuffle-card card-b"></view>
+    <view class="shuffle-card card-c"></view>
+    <view class="shuffle-text">正在洗牌...</view>
+  </view>
+
+  <view wx:else class="draw-zone">
+    <view class="draw-tip">已选 {{selectedCount}} / 3</view>
+    <view class="card-grid">
+      <view class="tarot-card {{item.selectedClass}}" wx:for="{{deck}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseCard">
+        <view wx:if="{{item.selected}}" class="card-face">
+          <view class="card-name">{{item.name}}</view>
+          <view class="card-keyword">{{item.keyword}}</view>
+        </view>
+        <view wx:else class="card-back">
+          <view class="moon">塔罗</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{canAsk}}" class="question-panel">
+    <view class="panel-title">请输入你想问的问题</view>
+    <textarea class="question-input" value="{{question}}" bindinput="onQuestionInput" placeholder="例如：我现在要不要下单这套谷子？"></textarea>
+    <button class="primary-btn ask-btn" bindtap="submitQuestion">查看解读</button>
+  </view>
+
+  <view wx:if="{{result}}" class="result-panel">
+    <view class="panel-title">本次解读</view>
+    <text class="result-text">{{result}}</text>
+    <button class="ghost-btn again-btn" bindtap="startShuffle">重新洗牌</button>
+  </view>
+</view>

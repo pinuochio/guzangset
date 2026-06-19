@@ -1,0 +1,65 @@
+<view class="page home-page">
+  <view class="hero-banner">
+    <view class="hero-copy">
+      <view class="hero-kicker">{{ui.heroKicker}}</view>
+      <view class="hero-title">{{ui.heroTitle}}</view>
+      <view class="hero-sub">{{ui.heroSub}}</view>
+    </view>
+    <image class="hero-art" src="/assets/images/gucang-hero-cutout-small.png" mode="aspectFit"></image>
+  </view>
+
+  <view class="member-card card">
+    <image class="store-avatar" src="{{store.avatar}}" mode="aspectFill"></image>
+    <view class="member-info">
+      <view class="member-row">
+        <view class="store-name">谷藏</view>
+        <view class="open-badge">{{ui.open}}</view>
+      </view>
+    </view>
+    <button class="store-picker" bindtap="chooseStore"><text class="store-picker-text">{{store.name}}</text></button>
+  </view>
+
+  <view class="notice card">
+    <view class="notice-label">{{ui.notice}}</view>
+    <swiper class="notice-swiper" autoplay interval="3200" vertical circular>
+      <swiper-item wx:for="{{announcements}}" wx:key="id">
+        <view class="notice-text">{{item.title}}: {{item.content}}</view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view class="service-grid">
+    <view class="service-card card" bindtap="goCategory" data-id="c_new">
+      <view class="service-icon pickup-icon">{{ui.pickupIcon}}</view>
+      <view class="service-title">{{ui.pickupTitle}}</view>
+      <view class="service-desc">{{ui.pickupDesc}}</view>
+    </view>
+    <view class="service-card card" bindtap="goCategory" data-id="c_preorder">
+      <view class="service-icon delivery-icon">{{ui.preorderIcon}}</view>
+      <view class="service-title">{{ui.preorderTitle}}</view>
+      <view class="service-desc">{{ui.preorderDesc}}</view>
+    </view>
+  </view>
+
+  <view class="quick-card card">
+    <view class="quick-title">{{ui.browse}}</view>
+    <view class="quick-list">
+      <view class="quick-item" wx:for="{{categories}}" wx:key="id" bindtap="goCategory" data-id="{{item.id}}">
+        <view class="category-mark">{{item.shortName}}</view>
+        <view>{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">{{ui.hotPicks}}</view>
+  <view class="product-grid">
+    <view class="product-card card" wx:for="{{hotProducts}}" wx:key="id" bindtap="goProduct" data-id="{{item.id}}">
+      <view class="product-img placeholder-img" style="background: {{item.color}};">{{item.shortName}}</view>
+      <view class="product-name">{{item.name}}</view>
+      <view class="product-bottom">
+        <text class="price">{{ui.currency}}{{item.price}}</text>
+        <text class="muted">/{{item.unit}}</text>
+      </view>
+    </view>
+  </view>
+</view>

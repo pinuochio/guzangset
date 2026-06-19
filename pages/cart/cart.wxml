@@ -1,0 +1,34 @@
+﻿<view class="page cart-page">
+  <view wx:if="{{items.length}}" class="cart-list">
+    <view class="cart-item card" wx:for="{{items}}" wx:key="productId">
+      <view class="check {{item.checkedClass}}" bindtap="toggleItem" data-id="{{item.productId}}" data-spec="{{item.spec}}">{{item.checkedText}}</view>
+      <view class="thumb placeholder-img" style="background: {{item.product.color}};">{{item.product.shortName}}</view>
+      <view class="info">
+        <view class="name">{{item.product.name}}</view>
+        <view class="muted spec">{{item.spec}}</view>
+        <view class="bottom-row">
+          <view><text class="price">¥{{item.subtotal}}</text></view>
+          <view class="qty-row">
+            <button class="qty-btn" data-id="{{item.productId}}" data-spec="{{item.spec}}" data-delta="-1" bindtap="changeQuantity">-</button>
+            <text class="qty-value">{{item.quantity}}</text>
+            <button class="qty-btn" data-id="{{item.productId}}" data-spec="{{item.spec}}" data-delta="1" bindtap="changeQuantity">+</button>
+          </view>
+        </view>
+        <button class="remove" data-id="{{item.productId}}" data-spec="{{item.spec}}" bindtap="removeItem">移除</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty card">
+    <view class="empty-title">购物车还是空的</view>
+    <view class="muted">去分类页挑几件门店好物吧。</view>
+  </view>
+
+  <view class="settle-bar">
+    <view>
+      <view class="muted">已选 {{summary.quantity}} 件</view>
+      <view class="total">合计 <text class="price">¥{{summary.amount}}</text></view>
+    </view>
+    <button class="primary-btn settle-btn" bindtap="goCheckout">去结算</button>
+  </view>
+</view>

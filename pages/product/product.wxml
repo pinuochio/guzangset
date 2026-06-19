@@ -1,0 +1,31 @@
+﻿<view wx:if="{{product}}" class="page product-page">
+  <view class="hero card">
+    <view class="hero-image placeholder-img" style="background: {{product.color}};">{{product.shortName}}</view>
+    <view class="hero-body">
+      <view class="title">{{product.name}}</view>
+      <view class="sub">{{product.description}}</view>
+      <view class="price-line">
+        <text class="price">¥{{product.price}}</text>
+        <text class="muted">/{{product.unit}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel card">
+    <view class="panel-title">规格</view>
+    <view class="spec-list">
+      <view class="spec-item {{item.activeClass}}" wx:for="{{specs}}" wx:key="name" bindtap="selectSpec" data-spec="{{item.name}}">{{item.name}}</view>
+    </view>
+  </view>
+
+  <view class="panel card">
+    <view class="panel-title">数量</view>
+    <view class="qty-row">
+      <button class="qty-btn" data-delta="-1" bindtap="changeQuantity">-</button>
+      <text class="qty-value">{{quantity}}</text>
+      <button class="qty-btn" data-delta="1" bindtap="changeQuantity">+</button>
+    </view>
+  </view>
+
+  <button class="primary-btn add-btn" bindtap="addToCart">加入购物车</button>
+</view>

@@ -1,0 +1,25 @@
+﻿<view class="page profile-page">
+  <view class="user-card card">
+    <view class="avatar">客</view>
+    <view>
+      <view class="name">{{user.nickname}}</view>
+      <view class="muted">{{user.phone}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">快捷入口</view>
+  <view class="link-list">
+    <view class="link-item card" wx:for="{{quickLinks}}" wx:key="title" bindtap="goLink" data-path="{{item.path}}">
+      <view>{{item.title}}</view>
+      <view class="muted">›</view>
+    </view>
+  </view>
+
+  <view class="section-title">门店信息</view>
+  <view class="store-card card">
+    <view class="store-name">{{store.name}}</view>
+    <view class="muted">{{store.address}}</view>
+    <view class="muted">{{store.hours}} · {{store.phone}}</view>
+    <view class="muted">{{store.pickupNotice}}</view>
+  </view>
+</view>

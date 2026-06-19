@@ -1,0 +1,134 @@
+.type-switch {
+  padding: 12rpx;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12rpx;
+}
+
+.type-item {
+  height: 78rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18rpx;
+  background: #fff8fc;
+  color: #4b4f62;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.type-item.active {
+  background: linear-gradient(135deg, #ff7aa8, #ffad5f);
+  color: #ffffff;
+  box-shadow: 0 8rpx 0 rgba(255, 122, 168, 0.2), 0 16rpx 22rpx rgba(255, 122, 168, 0.18);
+}
+
+.form,
+.summary {
+  margin-top: 20rpx;
+  padding: 22rpx;
+}
+
+.delivery-card {
+  margin-top: 20rpx;
+  padding: 22rpx;
+}
+
+.delivery-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #23232f;
+}
+
+.delivery-options {
+  margin-top: 16rpx;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14rpx;
+}
+
+.delivery-option {
+  min-height: 116rpx;
+  padding: 18rpx;
+  border: 2rpx solid #ffdbe6;
+  border-radius: 20rpx;
+  background: #fffafd;
+}
+
+.delivery-option.active {
+  border-color: #ff7aa8;
+  background: #fff0f7;
+}
+
+.delivery-option view {
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #23232f;
+}
+
+.delivery-option text {
+  display: block;
+  margin-top: 10rpx;
+  color: #7c8192;
+  font-size: 23rpx;
+  line-height: 32rpx;
+}
+
+.shipping-tip {
+  margin-top: 14rpx;
+  color: #ff5c8a;
+  font-size: 25rpx;
+}
+
+.field {
+  min-height: 88rpx;
+  display: flex;
+  align-items: center;
+  border-bottom: 2rpx solid #f7e9ef;
+  gap: 20rpx;
+}
+
+.field text {
+  width: 150rpx;
+  color: #4b4f62;
+  font-size: 27rpx;
+}
+
+.field input,
+.field textarea {
+  flex: 1;
+  font-size: 27rpx;
+}
+
+.field-area {
+  align-items: flex-start;
+  padding-top: 24rpx;
+  border-bottom: 0;
+}
+
+.field textarea {
+  height: 120rpx;
+}
+
+.line {
+  min-height: 58rpx;
+  display: flex;
+  justify-content: space-between;
+  gap: 18rpx;
+  font-size: 26rpx;
+}
+
+.divider {
+  height: 2rpx;
+  margin: 14rpx 0;
+  background: #f7e9ef;
+}
+
+.total-line {
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.submit-btn {
+  margin-top: 28rpx;
+}

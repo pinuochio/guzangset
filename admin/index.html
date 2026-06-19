@@ -1,0 +1,260 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>谷藏门店管理后台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="auth-locked">
+  <section id="loginView" class="login-view">
+    <form id="loginForm" class="login-card">
+      <div class="login-mark">谷</div>
+      <h1>谷藏后台登录</h1>
+      <p>请输入管理员账号进入门店管理后台</p>
+      <label>账号<input id="loginAccount" autocomplete="username" required></label>
+      <label>密码<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+      <div id="loginError" class="login-error" role="alert"></div>
+      <button class="primary-btn wide" type="submit">登录</button>
+    </form>
+  </section>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">谷</div>
+        <div>
+          <div class="brand-title">谷藏后台</div>
+          <div class="brand-sub">门店线上商场</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="后台导航">
+        <button class="nav-item active" data-view="dashboard">概览</button>
+        <button class="nav-item" data-view="products">商品上货</button>
+        <button class="nav-item" data-view="orders">订单管理</button>
+        <button class="nav-item" data-view="categories">分类布局</button>
+        <button class="nav-item" data-view="announcements">公告</button>
+        <button class="nav-item" data-view="settings">门店配置</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div>本地演示数据</div>
+        <button id="resetDataBtn" class="text-btn">重置数据</button>
+        <button id="logoutBtn" class="text-btn">退出登录</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">概览</h1>
+          <p id="viewSubtitle">查看今日经营、订单趋势和热销商品。</p>
+        </div>
+        <div class="top-actions">
+          <select id="storeFilter" aria-label="选择门店"></select>
+          <button id="exportOrdersBtn" class="secondary-btn">导出订单</button>
+        </div>
+      </header>
+
+      <section id="dashboardView" class="view active">
+        <div class="metric-grid">
+          <article class="metric">
+            <span>今日销售额</span>
+            <strong id="todaySales">￥0</strong>
+            <small id="todayOrders">0 笔订单</small>
+          </article>
+          <article class="metric">
+            <span>本周销售额</span>
+            <strong id="weekSales">￥0</strong>
+            <small>近 7 天已完成/进行中订单</small>
+          </article>
+          <article class="metric">
+            <span>本月销售额</span>
+            <strong id="monthSales">￥0</strong>
+            <small>自然月累计</small>
+          </article>
+          <article class="metric">
+            <span>待处理订单</span>
+            <strong id="pendingOrders">0</strong>
+            <small>待接单、备货、配送</small>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>近 7 天订单趋势</h2>
+              <span class="muted">按下单日期统计</span>
+            </div>
+            <div id="trendChart" class="bar-chart"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>热销商品排行</h2>
+              <span class="muted">按销量排序</span>
+            </div>
+            <div id="rankingList" class="ranking-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="productsView" class="view">
+        <div class="workbench">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>商品列表</h2>
+              <div class="filters">
+                <input id="productSearch" type="search" placeholder="搜索商品">
+                <select id="productCategoryFilter"></select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>商品</th>
+                    <th>分类</th>
+                    <th>价格</th>
+                    <th>库存</th>
+                    <th>销量</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="productTable"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel editor-panel">
+            <div class="panel-head">
+              <h2 id="productFormTitle">新增商品</h2>
+              <button id="newProductBtn" class="text-btn">清空</button>
+            </div>
+            <form id="productForm" class="form-grid">
+              <input type="hidden" id="productId">
+              <label>商品名称<input id="productName" required></label>
+              <label>短名称<input id="productShortName" maxlength="4" required></label>
+              <label>分类<select id="productCategory" required></select></label>
+              <label>标识颜色<input id="productColor" type="color" value="#ef4444"></label>
+              <label>价格<input id="productPrice" type="number" min="0" step="0.01" required></label>
+              <label>单位<input id="productUnit" required></label>
+              <label>库存<input id="productStock" type="number" min="0" step="1" required></label>
+              <label>销量<input id="productSales" type="number" min="0" step="1" required></label>
+              <label class="wide">规格<input id="productSpecs" placeholder="用逗号分隔，如 单个,三个装"></label>
+              <label class="wide">商品描述<textarea id="productDescription" rows="4"></textarea></label>
+              <label class="switch wide">
+                <input id="productEnabled" type="checkbox" checked>
+                <span>上架展示</span>
+              </label>
+              <button class="primary-btn wide" type="submit">保存商品</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section id="ordersView" class="view">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>全部订单</h2>
+            <div class="filters">
+              <select id="orderStatusFilter"></select>
+              <input id="orderSearch" type="search" placeholder="订单号 / 手机 / 商品">
+            </div>
+          </div>
+          <div id="orderList" class="order-list"></div>
+        </section>
+      </section>
+
+      <section id="categoriesView" class="view">
+        <div class="workbench">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>分类排序与布局</h2>
+              <div class="panel-actions">
+                <span class="muted">影响小程序分类入口和商品分组</span>
+                <button id="addRootCategoryBtn" class="secondary-btn" type="button">新增分类</button>
+              </div>
+            </div>
+            <div id="categoryList" class="category-list"></div>
+          </section>
+          <section class="panel editor-panel">
+            <div class="panel-head">
+              <h2 id="categoryFormTitle">新增分类</h2>
+              <button id="newCategoryBtn" class="text-btn" type="button">新增分类</button>
+            </div>
+            <form id="categoryForm" class="form-grid">
+              <input type="hidden" id="categoryId">
+              <label class="wide">上级分类<select id="categoryParent"></select></label>
+              <label>分类名称<input id="categoryName" required></label>
+              <label>短名称<input id="categoryShortName" maxlength="4" required></label>
+              <label>布局<select id="categoryLayout">
+                <option value="grid">双列卡片</option>
+                <option value="list">紧凑列表</option>
+                <option value="feature">重点推荐</option>
+              </select></label>
+              <label>排序<input id="categorySort" type="number" min="1" step="1" required></label>
+              <label class="switch wide">
+                <input id="categoryEnabled" type="checkbox" checked>
+                <span>在小程序展示</span>
+              </label>
+              <button class="primary-btn wide" type="submit">保存分类</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section id="announcementsView" class="view">
+        <div class="workbench">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>公告列表</h2>
+              <span class="muted">首页滚动公告</span>
+            </div>
+            <div id="announcementList" class="announcement-list"></div>
+          </section>
+          <section class="panel editor-panel">
+            <div class="panel-head">
+              <h2 id="announcementFormTitle">发布公告</h2>
+              <button id="newAnnouncementBtn" class="text-btn">清空</button>
+            </div>
+            <form id="announcementForm" class="form-grid">
+              <input type="hidden" id="announcementId">
+              <label class="wide">标题<input id="announcementTitle" required></label>
+              <label class="wide">内容<textarea id="announcementContent" rows="5" required></textarea></label>
+              <label>展示范围<select id="announcementScope">
+                <option value="all">全部门店</option>
+                <option value="store">当前门店</option>
+              </select></label>
+              <label class="switch">
+                <input id="announcementEnabled" type="checkbox" checked>
+                <span>启用</span>
+              </label>
+              <button class="primary-btn wide" type="submit">保存公告</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section id="settingsView" class="view">
+        <section class="panel settings-panel">
+          <div class="panel-head">
+            <h2>门店基础配置</h2>
+            <span class="muted">营业时间、配送范围与自取规则</span>
+          </div>
+          <form id="storeForm" class="form-grid settings-form">
+            <label>门店名称<input id="storeName" required></label>
+            <label>联系电话<input id="storePhone" required></label>
+            <label>营业时间<input id="storeHours" required></label>
+            <label>配送范围<input id="storeDeliveryRange" required></label>
+            <label class="wide">门店地址<input id="storeAddress" required></label>
+            <label class="wide">自取说明<textarea id="storePickupNotice" rows="4"></textarea></label>
+            <button class="primary-btn wide" type="submit">保存门店配置</button>
+          </form>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

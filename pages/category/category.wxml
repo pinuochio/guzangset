@@ -1,0 +1,51 @@
+﻿<view class="category-page">
+  <view class="order-shell">
+    <scroll-view class="side-tabs" scroll-y enhanced show-scrollbar="false">
+      <view class="side-tab {{item.levelClass}} {{item.activeClass}}" wx:for="{{categories}}" wx:key="id" bindtap="setCategory" data-id="{{item.id}}">
+        <view class="side-icon">{{item.shortName}}</view>
+        <view class="side-name">{{item.name}}</view>
+      </view>
+    </scroll-view>
+
+    <scroll-view class="product-pane" scroll-y enhanced show-scrollbar="false">
+      <view class="category-hero card">
+        <view>
+          <view class="category-title">{{activeCategoryName}}</view>
+          <view class="category-sub">{{ui.subtitle}}</view>
+        </view>
+        <view class="category-badge">{{ui.hot}}</view>
+      </view>
+
+      <view class="product-list">
+        <view class="product-row card" wx:for="{{products}}" wx:key="productId" bindtap="goProduct" data-id="{{item.productId}}">
+          <view class="thumb placeholder-img" style="background: {{item.color}};">{{item.shortName}}</view>
+          <view class="info">
+            <view class="name">{{item.name}}</view>
+            <view class="desc">{{item.description}}</view>
+            <view class="sales">{{ui.sold}} {{item.sales}} | {{ui.stock}} {{item.stock}}</view>
+            <view class="meta">
+              <view>
+                <text class="price">{{ui.currency}}{{item.price}}</text>
+                <text class="muted">/{{item.unit}}</text>
+              </view>
+              <view class="order-stepper">
+                <button wx:if="{{item.cartQuantity}}" class="minus" catchtap="minusCart" data-id="{{item.productId}}" data-spec="{{item.defaultSpec}}">-</button>
+                <text wx:if="{{item.cartQuantity}}" class="qty">{{item.cartQuantity}}</text>
+                <button class="plus" catchtap="addCart" data-id="{{item.productId}}" data-spec="{{item.defaultSpec}}">+</button>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="order-bar">
+    <view class="cart-bubble">{{ui.bag}}</view>
+    <view class="bar-info">
+      <view class="bar-total">{{ui.total}} <text>{{ui.currency}}{{summary.amount}}</text></view>
+      <view class="bar-sub">{{ui.selectedPrefix}} {{summary.quantity}} {{ui.selectedSuffix}}</view>
+    </view>
+    <button class="checkout-btn" bindtap="goCheckout">{{ui.checkout}}</button>
+  </view>
+</view>

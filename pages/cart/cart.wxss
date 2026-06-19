@@ -1,0 +1,131 @@
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  padding-bottom: 150rpx;
+}
+
+.cart-item {
+  padding: 18rpx;
+  display: flex;
+  gap: 16rpx;
+  align-items: flex-start;
+}
+
+.check {
+  width: 42rpx;
+  height: 42rpx;
+  margin-top: 46rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3rpx solid #ffd0df;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 24rpx;
+  background: #ffffff;
+}
+
+.check.checked {
+  background: linear-gradient(135deg, #ff7aa8, #ffad5f);
+  border-color: #ff7aa8;
+}
+
+.thumb {
+  width: 138rpx;
+  height: 138rpx;
+  border: 3rpx solid rgba(255, 255, 255, 0.72);
+  border-radius: 20rpx;
+  flex: 0 0 auto;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #23232f;
+}
+
+.spec {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+}
+
+.bottom-row {
+  margin-top: 16rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 4rpx;
+  border-radius: 18rpx;
+  background: #fff0f7;
+}
+
+.qty-btn {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 14rpx;
+  background: #ffffff;
+  color: #ff5c8a;
+  font-size: 30rpx;
+  line-height: 48rpx;
+  box-shadow: 0 4rpx 0 rgba(255, 122, 168, 0.14);
+}
+
+.qty-value {
+  min-width: 40rpx;
+  text-align: center;
+}
+
+.remove {
+  margin-top: 12rpx;
+  color: #99a59f;
+  font-size: 24rpx;
+  text-align: left;
+}
+
+.empty {
+  padding: 70rpx 28rpx;
+  text-align: center;
+  background: linear-gradient(180deg, #ffffff, #fff8fc 58%, #f2fdff);
+}
+
+.empty-title {
+  margin-bottom: 12rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.settle-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18rpx 24rpx 38rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-top: 3rpx solid rgba(255, 122, 168, 0.12);
+  box-shadow: 0 -14rpx 32rpx rgba(255, 122, 168, 0.12);
+}
+
+.total {
+  margin-top: 6rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.settle-btn {
+  width: 240rpx;
+}

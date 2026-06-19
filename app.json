@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/category/category",
+    "pages/cart/cart",
+    "pages/orders/orders",
+    "pages/profile/profile",
+    "pages/product/product",
+    "pages/checkout/checkout",
+    "pages/order-detail/order-detail",
+    "pages/tarot/tarot",
+    "pages/resale/resale"
+  ],
+  "window": {
+    "navigationBarTitleText": "\u95e8\u5e97\u7ebf\u4e0a\u5546\u573a",
+    "navigationBarBackgroundColor": "#fff6fb",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fff6fb",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7c8192",
+    "selectedColor": "#ff5c8a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {"pagePath":"pages/home/home","text":"\u9996\u9875","iconPath":"assets/tabbar/home-normal.png","selectedIconPath":"assets/tabbar/home-active.png"},
+      {"pagePath":"pages/category/category","text":"\u5206\u7c7b","iconPath":"assets/tabbar/category-normal.png","selectedIconPath":"assets/tabbar/category-active.png"},
+      {"pagePath":"pages/cart/cart","text":"\u8d2d\u7269\u8f66","iconPath":"assets/tabbar/cart-normal.png","selectedIconPath":"assets/tabbar/cart-active.png"},
+      {"pagePath":"pages/orders/orders","text":"\u8ba2\u5355","iconPath":"assets/tabbar/orders-normal.png","selectedIconPath":"assets/tabbar/orders-active.png"},
+      {"pagePath":"pages/profile/profile","text":"\u6211\u7684","iconPath":"assets/tabbar/profile-normal.png","selectedIconPath":"assets/tabbar/profile-active.png"}
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,86 @@
+.status-card,
+.info-card {
+  padding: 24rpx;
+}
+
+.status {
+  margin-bottom: 14rpx;
+  color: #ff5c8a;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.row {
+  min-height: 66rpx;
+  display: flex;
+  gap: 20rpx;
+  font-size: 27rpx;
+}
+
+.row text {
+  width: 100rpx;
+  color: #74817b;
+}
+
+.row view {
+  flex: 1;
+}
+
+.product-line {
+  min-height: 96rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.mini-img {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  flex: 0 0 auto;
+}
+
+.product-info {
+  flex: 1;
+  min-width: 0;
+  font-size: 27rpx;
+}
+
+.divider {
+  height: 2rpx;
+  margin: 14rpx 0;
+  background: #eef3f1;
+}
+
+.amount-line {
+  min-height: 52rpx;
+  display: flex;
+  justify-content: space-between;
+  color: #42534d;
+  font-size: 26rpx;
+}
+
+.waybill {
+  font-weight: 800;
+  color: #23232f;
+  word-break: break-all;
+}
+
+.total {
+  text-align: right;
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #23232f;
+}
+
+.actions {
+  margin-top: 26rpx;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+}
+
+.danger {
+  border-color: #ffd0df;
+  color: #ff5c8a;
+}
